@@ -426,22 +426,21 @@ nav ul a:hover::before {
 }
 
 .bio-avatar {
-  width: 84px;
-  height: 84px;
+  width: 96px;
+  height: 96px;
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1.4rem;
+  display: block;
+  margin-bottom: 1.5rem;
 }
 
 .avatar-ring {
   position: absolute;
-  inset: 0;
+  inset: -4px;
   border-radius: 50%;
   background: conic-gradient(from 0deg, #ff6b4a, #ff3d77, #ffc83d, #ff6b4a);
   animation: spin 5s linear infinite;
   opacity: 0.9;
+  transition: opacity 0.4s, filter 0.4s;
 }
 
 .avatar-ring::after {
@@ -456,16 +455,56 @@ nav ul a:hover::before {
   to { transform: rotate(360deg); }
 }
 
-.avatar-initials {
+.bio-avatar img {
   position: relative;
   z-index: 1;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.7rem;
-  font-weight: 700;
-  background: var(--grad);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--surface);
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.45s, box-shadow 0.45s;
+  filter: saturate(0.95);
+}
+
+.avatar-badge {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: -8px;
+  transform: translate(-50%, 140%);
+  background: linear-gradient(135deg, #ff6b4a, #ff3d77);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(255, 61, 119, 0.4);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+}
+
+.avatar-badge i { margin-right: 0.3rem; }
+
+.bio-avatar:hover img {
+  transform: scale(1.1) rotate(3deg);
+  filter: saturate(1.15);
+  box-shadow: 0 14px 40px rgba(255, 61, 119, 0.35);
+}
+
+.bio-avatar:hover .avatar-ring {
+  opacity: 1;
+  filter: drop-shadow(0 0 14px rgba(255, 107, 74, 0.55));
+}
+
+.bio-avatar:hover .avatar-ring { animation-duration: 1.6s; }
+
+.bio-avatar:hover .avatar-badge {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .about-bio p {
