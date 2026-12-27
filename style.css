@@ -75,11 +75,12 @@ nav {
 
 .logo {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.6rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: #f5f5fa;
   letter-spacing: -0.5px;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .logo-accent {
@@ -1252,6 +1253,8 @@ footer i {
 
 @media (max-width: 768px) {
   .nav-toggle { display: block; }
+
+  .logo { font-size: 1.02rem; }
 
   nav ul {
     display: none;
