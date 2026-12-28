@@ -22,6 +22,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Work</a></li>
+        <li><a href="#gallery">Gallery</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
@@ -31,9 +32,13 @@
     <div class="hero-bg"></div>
     <canvas id="particles"></canvas>
     <div class="hero-content">
+      <div class="hero-photo reveal">
+        <span class="hero-photo-ring"></span>
+        <img src="images/profile-photo.jpg" alt="Muhammed Fazal" width="160" height="160">
+      </div>
       <p class="hero-greeting reveal">Hey, I'm</p>
       <h1 class="reveal">Muhammed Fazal</h1>
-      <p class="hero-title reveal"><span class="typing-text"></span><span class="cursor">|</span></p>
+      <p class="hero-title reveal">Graphic Designer</p>
       <p class="hero-desc reveal">I design scroll-stopping YouTube thumbnails, bold typography and experimental letter art — pixel by pixel, in Photoshop.</p>
       <div class="hero-actions reveal">
         <a href="#projects" class="btn-primary">View My Work</a>
@@ -65,8 +70,6 @@
           <img src="images/profile.jpg" alt="Muhammed Fazal" width="96" height="96">
           <span class="avatar-badge"><i class="fab fa-github"></i> GitHub</span>
         </a>
-        <p>I'm a graphic designer who lives inside Photoshop — turning raw photos into scroll-stopping thumbnails, experimental letterform art and social posts people actually stop for. From 3D letter manipulation to viral gaming thumbnails, every pixel is placed with intent.</p>
-        <p>My work leans bold: heavy typography, dramatic drop shadows, clean cutouts and color grades that pop on any feed. If it needs to grab attention in 0.5 seconds, that's the problem I enjoy solving.</p>
         <div class="about-tags">
           <span>Photoshop</span>
           <span>Logo Design</span>
@@ -356,43 +359,59 @@
     </div>
   </section>
 
+  <section id="gallery">
+    <h2 class="reveal">Photoshop Gallery</h2>
+    <div class="gallery-grid">
+      <figure class="gallery-card reveal">
+        <div class="gallery-thumb"><img src="images/letter-manipulation.jpg" alt="3D letter manipulation" loading="lazy"></div>
+        <figcaption><strong>3D Letter Manipulation</strong><span>using giraffe photo with 3d letter manipulation.psd</span></figcaption>
+      </figure>
+      <figure class="gallery-card reveal">
+        <div class="gallery-thumb"><img src="images/poor-to-rich.jpg" alt="Poor to rich thumbnail" loading="lazy"></div>
+        <figcaption><strong>Poor to Rich Thumbnail</strong><span>poor to rich man thumnail.psd</span></figcaption>
+      </figure>
+      <figure class="gallery-card reveal">
+        <div class="gallery-thumb"><img src="images/beautiful-letters.jpg" alt="Beautiful letter portrait" loading="lazy"></div>
+        <figcaption><strong>Beautiful Letter Portrait</strong><span>BEAUTIFUL LETTER POTRIAT OF HAFIZ TAHIR QADRI WITH M.psd</span></figcaption>
+      </figure>
+      <figure class="gallery-card reveal">
+        <div class="gallery-thumb"><img src="images/dropshadow-layer-style.jpg" alt="Dropshadow layer style" loading="lazy"></div>
+        <figcaption><strong>Dropshadow Layer Style</strong><span>LAYER STYLE2 WITHSHADOW.psd</span></figcaption>
+      </figure>
+      <figure class="gallery-card reveal">
+        <div class="gallery-thumb"><img src="images/typography-king-tiger.jpg" alt="King typography with tiger" loading="lazy"></div>
+        <figcaption><strong>King Typography</strong><span>typography of king with photo of tiger.psd</span></figcaption>
+      </figure>
+      <figure class="gallery-card reveal">
+        <div class="gallery-thumb"><img src="images/horror-gaming.jpg" alt="Horror gaming thumbnail" loading="lazy"></div>
+        <figcaption><strong>Horror Gaming Thumbnail</strong><span>horor gaming youtube thumnail.psd</span></figcaption>
+      </figure>
+      <figure class="gallery-card reveal">
+        <div class="gallery-thumb"><img src="images/burger-post.jpg" alt="Burger promo post" loading="lazy"></div>
+        <figcaption><strong>Burger Promo Post</strong><span>burger post design.psd</span></figcaption>
+      </figure>
+      <figure class="gallery-card reveal">
+        <div class="gallery-thumb"><img src="images/talha-ahmed.jpg" alt="Talha Ahmed thumbnail" loading="lazy"></div>
+        <figcaption><strong>Talha Ahmed Viral Thumbnail</strong><span>TALHA AHMED VIRAL YOUTUBE.psd</span></figcaption>
+      </figure>
+      <figure class="gallery-card reveal">
+        <div class="gallery-thumb"><img src="images/pubg-viral.jpg" alt="PUBG viral thumbnail" loading="lazy"></div>
+        <figcaption><strong>PUBG Viral Thumbnail</strong><span>PUBG viral youtube thumnail.psd</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
   <footer>
     <p>&copy; 2026 muhammed fazal.portfolio. Designed &amp; built with <i class="fas fa-heart"></i> in Photoshop &amp; code.</p>
   </footer>
 
   <script>
-    const roles = [
-      "Graphic Designer",
-      "Logo Designer",
-      "Thumbnail Designer",
-      "Typography Artist",
-      "Photo Manipulator"
-    ];
-    const el = document.querySelector('.typing-text');
-    let roleIdx = 0, charIdx = 0, isDeleting = false;
-
-    function typeLoop() {
-      const current = roles[roleIdx];
-      if (isDeleting) {
-        el.textContent = current.substring(0, charIdx--);
-        if (charIdx < 0) {
-          isDeleting = false;
-          roleIdx = (roleIdx + 1) % roles.length;
-          setTimeout(typeLoop, 400);
-          return;
-        }
-        setTimeout(typeLoop, 30);
-      } else {
-        el.textContent = current.substring(0, charIdx++);
-        if (charIdx > current.length) {
-          isDeleting = true;
-          setTimeout(typeLoop, 1500);
-          return;
-        }
-        setTimeout(typeLoop, 60);
-      }
+    // Keep URLs clean — never show # in the address bar
+    function stripHash() {
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     }
-    setTimeout(typeLoop, 500);
+    stripHash();
+    window.addEventListener('hashchange', stripHash);
 
     // Scroll reveal
     const observer = new IntersectionObserver(entries => {
