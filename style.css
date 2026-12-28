@@ -57,13 +57,28 @@ html[data-theme="light"] .nav-toggle { color: var(--text); }
 html[data-theme="light"] .star-picker button { color: #b0b0b0; }
 html[data-theme="light"] .project-num { color: rgba(0, 0, 0, 0.08); -webkit-text-stroke-color: rgba(0, 0, 0, 0.25); }
 
-/* Light mode: glowing headings instead of black */
+/* Light mode: glowing headings (visible text) instead of black */
 html[data-theme="light"] h2,
 html[data-theme="light"] .rating-big {
   background: linear-gradient(135deg, #ff6b4a, #ff3d77);
+  -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: transparent;
-  filter: drop-shadow(0 2px 12px rgba(255, 61, 119, 0.5)) drop-shadow(0 0 4px rgba(255, 107, 74, 0.35));
+  color: #ff4d6a;
+  text-shadow: 0 0 16px rgba(255, 61, 119, 0.5), 0 0 5px rgba(255, 107, 74, 0.35);
+}
+
+html[data-theme="light"] .rating-card:hover {
+  box-shadow: 0 0 26px rgba(255, 61, 119, 0.28), 0 20px 45px rgba(0, 0, 0, 0.12);
+}
+
+html[data-theme="light"] .like-btn:hover {
+  box-shadow: 0 0 18px rgba(255, 61, 119, 0.4), 0 10px 24px rgba(0, 0, 0, 0.15);
+}
+
+html[data-theme="light"] .star-picker button:hover,
+html[data-theme="light"] .star-picker button.on {
+  text-shadow: 0 0 14px rgba(255, 197, 49, 0.85);
 }
 
 /* Light mode: darker headings + visible PSD file chips */
