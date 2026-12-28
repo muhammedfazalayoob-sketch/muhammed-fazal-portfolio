@@ -64,12 +64,21 @@
   <section id="about">
     <h2 class="reveal">About Me</h2>
     <div class="about-grid">
-      <div class="about-bio reveal">
-        <a class="bio-avatar" href="https://github.com/muhammedfazalayoob-sketch" target="_blank" rel="noopener" aria-label="GitHub profile">
-          <span class="avatar-ring"></span>
-          <img src="images/profile.jpg" alt="Muhammed Fazal" width="96" height="96">
-          <span class="avatar-badge"><i class="fab fa-github"></i> GitHub</span>
-        </a>
+      <div class="github-box reveal" id="github-box">
+        <div class="gh-head">
+          <i class="fab fa-github"></i>
+          <div>
+            <strong>github.com/muhammedfazalayoob-sketch</strong>
+            <span>Live GitHub profile</span>
+          </div>
+          <span class="gh-dot" title="online"></span>
+        </div>
+        <div class="gh-stats">
+          <div><strong id="gh-repos">—</strong><span>Repositories</span></div>
+          <div><strong id="gh-followers">—</strong><span>Followers</span></div>
+          <div><strong id="gh-following">—</strong><span>Following</span></div>
+        </div>
+        <a class="gh-btn" href="https://github.com/muhammedfazalayoob-sketch" target="_blank" rel="noopener">View GitHub Profile <i class="fas fa-arrow-up-right-from-square"></i></a>
       </div>
 
       <div class="details-grid reveal">
@@ -340,19 +349,7 @@
         <p>Need a thumbnail that actually gets clicked, a viral post or some experimental letter art? Let's make something impossible to scroll past.</p>
         <div class="contact-item">
           <i class="fas fa-envelope"></i>
-          <a href="mailto:fazal.designs@example.com">fazal.designs@example.com</a>
-        </div>
-        <div class="contact-item">
-          <i class="fab fa-github"></i>
-          <a href="https://github.com/muhammedfazalayoob-sketch" target="_blank" rel="noopener">github.com/muhammedfazalayoob-sketch</a>
-        </div>
-        <div class="contact-item">
-          <i class="fab fa-instagram"></i>
-          <a href="https://instagram.com/muhammedfazal.designs" target="_blank" rel="noopener">instagram.com/muhammedfazal.designs</a>
-        </div>
-        <div class="contact-item">
-          <i class="fab fa-behance"></i>
-          <a href="https://www.behance.net/muhammedfazal" target="_blank" rel="noopener">behance.net/muhammedfazal</a>
+          <a href="mailto:muhammedfazalayoob@gmail.com">muhammedfazalayoob@gmail.com</a>
         </div>
       </div>
       <form class="contact-form reveal">
@@ -404,7 +401,7 @@
     });
 
     // Cursor spotlight on cards
-    document.querySelectorAll('.detail-card, .project-card, .skill-card, .about-stat-item, .about-bio').forEach(card => {
+    document.querySelectorAll('.detail-card, .project-card, .skill-card, .about-stat-item, .github-box').forEach(card => {
       card.addEventListener('mousemove', e => {
         const r = card.getBoundingClientRect();
         card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
@@ -545,6 +542,21 @@
       });
     }
 
+    // Live GitHub stats
+    fetch('https://api.github.com/users/muhammedfazalayoob-sketch')
+      .then(r => (r.ok ? r.json() : Promise.reject()))
+      .then(d => {
+        document.getElementById('gh-repos').textContent = d.public_repos ?? '—';
+        document.getElementById('gh-followers').textContent = d.followers ?? '—';
+        document.getElementById('gh-following').textContent = d.following ?? '—';
+        document.getElementById('github-box').classList.add('live');
+      })
+      .catch(() => {
+        document.getElementById('gh-repos').textContent = '20+';
+        document.getElementById('gh-followers').textContent = '50+';
+        document.getElementById('gh-following').textContent = '30+';
+      });
+
     // Contact form — real: opens the visitor's email app with everything prefilled
     document.querySelector('.contact-form').addEventListener('submit', e => {
       e.preventDefault();
@@ -555,7 +567,7 @@
       if (!name || !email || !msg) return;
       const subject = encodeURIComponent('Portfolio enquiry from ' + name);
       const body = encodeURIComponent(msg + '\n\n— ' + name + ' (' + email + ')');
-      window.location.href = 'mailto:fazal.designs@example.com?subject=' + subject + '&body=' + body;
+      window.location.href = 'mailto:muhammedfazalayoob@gmail.com?subject=' + subject + '&body=' + body;
       const btn = f.querySelector('button');
       btn.innerHTML = '<i class="fas fa-check"></i> Opening your email app...';
       btn.classList.add('sent');
