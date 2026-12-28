@@ -1096,6 +1096,136 @@ nav ul a:hover::before {
   max-width: fit-content;
 }
 
+/* ============ Ratings & Likes ============ */
+#ratings {
+  border-top: 1px solid var(--border);
+}
+
+.ratings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+.rating-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.9rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.rating-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 107, 74, 0.35);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+.rating-big {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.9rem;
+  font-weight: 700;
+  line-height: 1;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rating-stars {
+  display: flex;
+  gap: 0.3rem;
+  color: #ffc531;
+  font-size: 1.15rem;
+}
+
+.rating-stars i { animation: none; }
+.rating-stars.heart { color: #ff3d77; font-size: 1.4rem; }
+.rating-stars.heart i { animation: heartBeat 1.8s infinite; }
+
+.rating-sub {
+  color: #8b8ba3;
+  font-size: 0.85rem;
+}
+
+.rate-label {
+  color: #c9c9d8;
+  font-weight: 600;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+}
+
+.star-picker {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.star-picker button {
+  background: none;
+  border: none;
+  padding: 0.15rem;
+  color: #3a3a4d;
+  font-size: 1.7rem;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  line-height: 1;
+}
+
+.star-picker button:hover {
+  color: #ffc531;
+  transform: scale(1.2) rotate(8deg);
+}
+
+.star-picker button.on {
+  color: #ffc531;
+  text-shadow: 0 0 18px rgba(255, 197, 49, 0.55);
+}
+
+/* Like buttons on project cards */
+.like-btn {
+  margin-top: 0.75rem;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 61, 119, 0.08);
+  border: 1px solid rgba(255, 61, 119, 0.25);
+  color: #ff8fa8;
+  padding: 0.42rem 0.95rem;
+  border-radius: 30px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.like-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 10px 24px rgba(255, 61, 119, 0.28);
+}
+
+.like-btn.liked {
+  background: linear-gradient(135deg, #ff3d77, #ff6b4a);
+  color: #fff;
+  border-color: transparent;
+}
+
+.like-btn.liked i { animation: heartBeat 0.55s; }
+
+.form-note {
+  display: block;
+  margin-top: 0.7rem;
+  color: #6b6b85;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
 /* ============ Contact ============ */
 #contact {
   border-top: 1px solid var(--border);
@@ -1242,6 +1372,10 @@ footer i {
   }
 
   .about-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .ratings-grid {
     grid-template-columns: 1fr;
   }
 }
