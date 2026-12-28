@@ -25,6 +25,7 @@
         <li><a href="#ratings">Ratings</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle day and night mode" title="Day / Night mode"><i class="fas fa-moon"></i></button>
     </div>
   </nav>
 
@@ -301,6 +302,12 @@
         <p>Business cards, flyers, letterheads and complete brand kits</p>
         <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
       </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon"><i class="fas fa-film"></i></div>
+        <h3>Video Editing</h3>
+        <p>Cuts, transitions, captions and reels built to keep viewers watching</p>
+        <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+      </div>
     </div>
   </section>
 
@@ -364,6 +371,24 @@
     stripHash();
     window.addEventListener('hashchange', stripHash);
     window.addEventListener('load', stripHash);
+
+    // Day / night theme
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeToggle');
+    const paintTheme = () => {
+      const light = root.getAttribute('data-theme') === 'light';
+      themeBtn.querySelector('i').className = light ? 'fas fa-sun' : 'fas fa-moon';
+      themeBtn.title = light ? 'Switch to night mode' : 'Switch to day mode';
+    };
+    if (localStorage.getItem('fazal_theme') === 'light') root.setAttribute('data-theme', 'light');
+    paintTheme();
+    themeBtn.addEventListener('click', () => {
+      const light = root.getAttribute('data-theme') === 'light';
+      if (light) root.removeAttribute('data-theme');
+      else root.setAttribute('data-theme', 'light');
+      localStorage.setItem('fazal_theme', light ? 'dark' : 'light');
+      paintTheme();
+    });
 
     // Scroll reveal
     const observer = new IntersectionObserver(entries => {
