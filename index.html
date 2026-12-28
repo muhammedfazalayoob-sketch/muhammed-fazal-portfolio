@@ -408,10 +408,11 @@
   <script>
     // Keep URLs clean — never show # in the address bar
     function stripHash() {
-      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      history.replaceState(null, '', location.pathname + location.search);
     }
     stripHash();
     window.addEventListener('hashchange', stripHash);
+    window.addEventListener('load', stripHash);
 
     // Scroll reveal
     const observer = new IntersectionObserver(entries => {
