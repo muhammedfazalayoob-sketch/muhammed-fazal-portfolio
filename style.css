@@ -568,47 +568,6 @@ nav ul a:hover::before {
   margin-bottom: 1.1rem;
 }
 
-.about-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 1.6rem;
-}
-
-.about-tags span {
-  background: rgba(255, 107, 74, 0.08);
-  color: #ff8f73;
-  padding: 0.4rem 1rem;
-  border-radius: 30px;
-  font-size: 0.82rem;
-  border: 1px solid rgba(255, 107, 74, 0.18);
-  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  cursor: default;
-  position: relative;
-  z-index: 1;
-  font-weight: 500;
-}
-
-.about-tags span::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--grad);
-  opacity: 0;
-  transition: opacity 0.3s;
-  border-radius: 30px;
-  z-index: -1;
-}
-
-.about-tags span:hover {
-  color: #fff;
-  transform: translateY(-4px) scale(1.06);
-  box-shadow: 0 10px 25px rgba(255, 61, 119, 0.3);
-  border-color: transparent;
-}
-
-.about-tags span:hover::before { opacity: 1; }
-
 /* --- Details cards (hover focus) --- */
 .details-grid {
   display: grid;
@@ -1135,16 +1094,6 @@ nav ul a:hover::before {
 .psd-list .psd-file {
   margin-top: 0;
   max-width: fit-content;
-}
-
-/* ============ Gallery (text list) ============ */
-#gallery {
-  border-top: 1px solid var(--border);
-}
-
-.about-tags.end-tags {
-  justify-content: center;
-  margin-top: 0.5rem;
 }
 
 /* ============ Contact ============ */
