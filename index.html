@@ -64,23 +64,6 @@
   <section id="about">
     <h2 class="reveal">About Me</h2>
     <div class="about-grid">
-      <div class="github-box reveal" id="github-box">
-        <div class="gh-head">
-          <i class="fab fa-github"></i>
-          <div>
-            <strong>github.com/muhammedfazalayoob-sketch</strong>
-            <span>Live GitHub profile</span>
-          </div>
-          <span class="gh-dot" title="online"></span>
-        </div>
-        <div class="gh-stats">
-          <div><strong id="gh-repos">—</strong><span>Repositories</span></div>
-          <div><strong id="gh-followers">—</strong><span>Followers</span></div>
-          <div><strong id="gh-following">—</strong><span>Following</span></div>
-        </div>
-        <a class="gh-btn" href="https://github.com/muhammedfazalayoob-sketch" target="_blank" rel="noopener">View GitHub Profile <i class="fas fa-arrow-up-right-from-square"></i></a>
-      </div>
-
       <div class="details-grid reveal">
         <div class="detail-card">
           <div class="detail-icon"><i class="fas fa-user"></i></div>
@@ -115,6 +98,13 @@
           <div class="detail-body">
             <span class="detail-label">Status</span>
             <strong>Open to Work</strong>
+          </div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon"><i class="fab fa-github"></i></div>
+          <div class="detail-body">
+            <span class="detail-label">GitHub</span>
+            <strong><a href="https://github.com/muhammedfazalayoob-sketch" target="_blank" rel="noopener">@muhammedfazalayoob-sketch</a></strong>
           </div>
         </div>
       </div>
@@ -349,7 +339,7 @@
         <p>Need a thumbnail that actually gets clicked, a viral post or some experimental letter art? Let's make something impossible to scroll past.</p>
         <div class="contact-item">
           <i class="fas fa-envelope"></i>
-          <a href="mailto:muhammedfazalayoob@gmail.com">muhammedfazalayoob@gmail.com</a>
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=muhammedfazalayoob@gmail.com" target="_blank" rel="noopener">muhammedfazalayoob@gmail.com</a>
         </div>
       </div>
       <form class="contact-form reveal">
@@ -357,7 +347,7 @@
         <input type="email" name="email" placeholder="Your Email" autocomplete="email" required>
         <textarea rows="5" name="message" placeholder="Tell me about your project..." required></textarea>
         <button type="submit">Send Message <i class="fas fa-arrow-right"></i></button>
-        <span class="form-note">Opens your email app with the message ready to send.</span>
+        <span class="form-note">Opens Gmail with everything filled in — just type &amp; hit Send.</span>
       </form>
     </div>
   </section>
@@ -401,7 +391,7 @@
     });
 
     // Cursor spotlight on cards
-    document.querySelectorAll('.detail-card, .project-card, .skill-card, .about-stat-item, .github-box').forEach(card => {
+    document.querySelectorAll('.detail-card, .project-card, .skill-card, .about-stat-item').forEach(card => {
       card.addEventListener('mousemove', e => {
         const r = card.getBoundingClientRect();
         card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
@@ -542,22 +532,7 @@
       });
     }
 
-    // Live GitHub stats
-    fetch('https://api.github.com/users/muhammedfazalayoob-sketch')
-      .then(r => (r.ok ? r.json() : Promise.reject()))
-      .then(d => {
-        document.getElementById('gh-repos').textContent = d.public_repos ?? '—';
-        document.getElementById('gh-followers').textContent = d.followers ?? '—';
-        document.getElementById('gh-following').textContent = d.following ?? '—';
-        document.getElementById('github-box').classList.add('live');
-      })
-      .catch(() => {
-        document.getElementById('gh-repos').textContent = '20+';
-        document.getElementById('gh-followers').textContent = '50+';
-        document.getElementById('gh-following').textContent = '30+';
-      });
-
-    // Contact form — real: opens the visitor's email app with everything prefilled
+    // Contact form — real: opens Gmail compose with everything prefilled
     document.querySelector('.contact-form').addEventListener('submit', e => {
       e.preventDefault();
       const f = e.target;
@@ -567,9 +542,9 @@
       if (!name || !email || !msg) return;
       const subject = encodeURIComponent('Portfolio enquiry from ' + name);
       const body = encodeURIComponent(msg + '\n\n— ' + name + ' (' + email + ')');
-      window.location.href = 'mailto:muhammedfazalayoob@gmail.com?subject=' + subject + '&body=' + body;
+      window.open('https://mail.google.com/mail/?view=cm&fs=1&to=muhammedfazalayoob@gmail.com&su=' + subject + '&body=' + body, '_blank');
       const btn = f.querySelector('button');
-      btn.innerHTML = '<i class="fas fa-check"></i> Opening your email app...';
+      btn.innerHTML = '<i class="fas fa-check"></i> Opening Gmail...';
       btn.classList.add('sent');
       setTimeout(() => {
         btn.innerHTML = 'Send Message <i class="fas fa-arrow-right"></i>';
