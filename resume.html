@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammed Fazal — Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0f;
+      color: #ececf4;
+      line-height: 1.55;
+      padding: 2rem 1rem;
+    }
+    .page {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #12121a;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 2.4rem 2.6rem;
+    }
+    header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; border-bottom: 2px solid #ff6b4a; padding-bottom: 1rem; margin-bottom: 1.2rem; }
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: 1.9rem; letter-spacing: -0.5px; }
+    header p { color: #ff8f73; font-weight: 600; font-size: 0.95rem; }
+    .contact-line { color: #8b8b9e; font-size: 0.8rem; text-align: right; }
+    .contact-line a { color: #8b8b9e; text-decoration: none; }
+    .contact-line a:hover { color: #ff6b4a; }
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #ff6b4a;
+      margin: 1.1rem 0 0.5rem;
+    }
+    .summary { color: #b9b9cb; font-size: 0.9rem; }
+    .cols { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.6rem; }
+    ul { list-style: none; font-size: 0.87rem; color: #b9b9cb; }
+    ul li { padding: 0.18rem 0; padding-left: 1rem; position: relative; }
+    ul li::before { content: '▸'; position: absolute; left: 0; color: #ff3d77; }
+    .job { margin-bottom: 0.7rem; font-size: 0.87rem; }
+    .job strong { color: #ececf4; }
+    .job span { color: #6b6b85; font-size: 0.75rem; display: block; }
+    .job p { color: #b9b9cb; font-size: 0.84rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chips span {
+      background: rgba(255,107,74,0.1);
+      border: 1px solid rgba(255,107,74,0.3);
+      color: #ff8f73;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+    }
+    .actions { max-width: 800px; margin: 1.2rem auto 0; display: flex; gap: 0.8rem; justify-content: flex-end; }
+    .actions a, .actions button {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: #171722;
+      color: #ececf4;
+      transition: all 0.3s;
+    }
+    .actions .primary { background: linear-gradient(135deg, #ff6b4a, #ff3d77); border-color: transparent; color: #fff; }
+    .actions a:hover, .actions button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(255,61,119,0.3); }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { border: none; border-radius: 0; background: #fff; color: #111; max-width: none; padding: 1.2rem 1.5rem; }
+      h1, .job strong { color: #111; }
+      header p, h2 { color: #c2410c; }
+      .summary, ul li, .job p { color: #333; }
+      .job span, .contact-line { color: #666; }
+      .contact-line a { color: #666; }
+      .chips span { color: #c2410c; border-color: #fdba74; background: #fff7ed; }
+      .actions { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <h1>Muhammed Fazal</h1>
+        <p>Graphic Designer — Thumbnails, Typography &amp; Logos</p>
+      </div>
+      <div class="contact-line">
+        <a href="mailto:muhammedfazalayoob@gmail.com">muhammedfazalayoob@gmail.com</a><br>
+        <a href="https://github.com/muhammedfazalayoob-sketch">github.com/muhammedfazalayoob-sketch</a><br>
+        <a href="https://www.behance.net/muhammedfazal">behance.net/muhammedfazal</a><br>
+        Pakistan
+      </div>
+    </header>
+
+    <h2>Profile</h2>
+    <p class="summary">Graphic designer helping YouTubers, small businesses and content creators stop the scroll. Hand-designed, high-CTR YouTube thumbnails, bold typography, letter art, logos and social posts — built in Photoshop, no templates.</p>
+
+    <div class="cols">
+      <div>
+        <h2>Skills</h2>
+        <div class="chips">
+          <span>Adobe Photoshop</span><span>YouTube Thumbnails</span><span>Typography</span><span>Logo Design</span><span>Video Editing</span><span>Photo Manipulation</span><span>Layer Styles</span>
+        </div>
+
+        <h2>Services</h2>
+        <ul>
+          <li>YouTube Thumbnails</li>
+          <li>Logo &amp; Brand Marks</li>
+          <li>Social Media Posts</li>
+          <li>Typography &amp; Letter Art</li>
+          <li>Video Editing</li>
+        </ul>
+
+        <h2>Education</h2>
+        <div class="job">
+          <strong>To be added</strong>
+          <span>Send your degree/school details to update this section</span>
+        </div>
+
+        <h2>Experience</h2>
+        <div class="job">
+          <strong>Freelance Graphic Designer</strong>
+          <span>Current</span>
+          <p>Thumbnails, logos and social posts for YouTube creators and small brands.</p>
+        </div>
+      </div>
+
+      <div>
+        <h2>Selected Work</h2>
+        <div class="job"><strong>3D Letter Manipulation</strong><span>Photoshop · 3D Text · Layer Masks</span></div>
+        <div class="job"><strong>Poor to Rich YouTube Thumbnail</strong><span>Cutout · Color Grade · Typography</span></div>
+        <div class="job"><strong>Beautiful Letters &amp; Typography Series</strong><span>Layer Styles · Drop Shadow · Photo in Type</span></div>
+        <div class="job"><strong>Horror Gaming Thumbnail</strong><span>Compositing · Color Grade · Text Effect</span></div>
+        <div class="job"><strong>Burger Promo Post</strong><span>Product Cutout · Layout · Brand Type</span></div>
+        <div class="job"><strong>Talha Ahmed Viral Thumbnail</strong><span>Cutout · Composite · Thumbnail</span></div>
+        <div class="job"><strong>PUBG Viral Thumbnail</strong><span>Splatter FX · Stroke Type · Gaming</span></div>
+
+        <h2>Software</h2>
+        <ul>
+          <li>Adobe Photoshop — advanced</li>
+          <li>Video editing tools — cuts, captions, reels</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a href="index.html">← Back to portfolio</a>
+    <button class="primary" onclick="window.print()">Download / Print PDF</button>
+  </div>
+</body>
+</html>

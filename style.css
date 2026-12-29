@@ -1771,3 +1771,45 @@ footer i {
   margin: -1.5rem 0 2.5rem;
   line-height: 1.8;
 }
+/* ============ Services ============ */
+#services { border-top: 1px solid var(--border); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+.service-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.4rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.service-card i {
+  font-size: 1.4rem;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.service-card strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.97rem;
+  color: var(--text-strong);
+}
+
+.service-card span { color: var(--muted); font-size: 0.8rem; }
+
+.service-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(255, 107, 74, 0.45);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35), 0 0 30px rgba(255, 61, 119, 0.12);
+}
+
+.service-card:hover i { transform: scale(1.25) rotate(-8deg); }
