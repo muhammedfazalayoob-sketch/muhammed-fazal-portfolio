@@ -440,7 +440,7 @@
         }, 2000);
       });
     });
-    // Contact form submits natively to FormSubmit (delivers to inbox)
+    // Contact form submits natively to GForms (delivers to inbox)
     if (location.search.indexOf('sent=1') !== -1) {
       const note = document.querySelector('.form-note');
       if (note) { note.textContent = 'Thanks! Your message has been sent — I reply by email.'; note.style.color = '#4fe0b0'; }
