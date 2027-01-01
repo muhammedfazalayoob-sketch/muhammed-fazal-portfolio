@@ -252,12 +252,15 @@
           <a href="resume.html" target="_blank" rel="noopener">View one-page resume</a>
         </div>
       </div>
-      <form class="contact-form reveal">
+      <form class="contact-form reveal" action="https://formsubmit.co/muhammedfazalayoob@gmail.com" method="POST">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_subject" value="New portfolio message — fazal portfolio">
+        <input type="hidden" name="_next" value="https://muhammed-fazal-portfolio.vercel.app/?sent=1">
         <input type="text" name="name" placeholder="Your Name" autocomplete="name" required>
         <input type="email" name="email" placeholder="Your Email" autocomplete="email" required>
         <textarea rows="5" name="message" placeholder="Tell me about your project..." required></textarea>
         <button type="submit">Send Message <i class="fas fa-arrow-right"></i></button>
-        <span class="form-note">Opens Gmail with everything filled in — just type &amp; hit Send.</span>
+        <span class="form-note">Goes straight to my inbox — I reply by email.</span>
       </form>
     </div>
   </section>
@@ -443,26 +446,11 @@
         }, 2000);
       });
     });
-    // Contact form — real: opens Gmail compose with everything prefilled
-    document.querySelector('.contact-form').addEventListener('submit', e => {
-      e.preventDefault();
-      const f = e.target;
-      const name = f.querySelector('[name="name"]').value.trim();
-      const email = f.querySelector('[name="email"]').value.trim();
-      const msg = f.querySelector('[name="message"]').value.trim();
-      if (!name || !email || !msg) return;
-      const subject = encodeURIComponent('Portfolio enquiry from ' + name);
-      const body = encodeURIComponent(msg + '\n\n— ' + name + ' (' + email + ')');
-      window.open('https://mail.google.com/mail/?view=cm&fs=1&to=muhammedfazalayoob@gmail.com&su=' + subject + '&body=' + body, '_blank');
-      const btn = f.querySelector('button');
-      btn.innerHTML = '<i class="fas fa-check"></i> Opening Gmail...';
-      btn.classList.add('sent');
-      setTimeout(() => {
-        btn.innerHTML = 'Send Message <i class="fas fa-arrow-right"></i>';
-        btn.classList.remove('sent');
-        f.reset();
-      }, 3000);
-    });
+    // Contact form submits natively to FormSubmit (delivers to inbox)
+    if (location.search.indexOf('sent=1') !== -1) {
+      const note = document.querySelector('.form-note');
+      if (note) { note.textContent = 'Thanks! Your message has been sent — I reply by email.'; note.style.color = '#4fe0b0'; }
+    }
   </script>
 </body>
 </html>
